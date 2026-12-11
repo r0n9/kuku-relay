@@ -1,14 +1,14 @@
 # KuKu Relay 自部署节点 (`kuku-relay`)
 
-[![CI & Release](https://github.com/kukuvm/kuku-relay/actions/workflows/ci-release.yml/badge.svg)](https://github.com/kukuvm/kuku-relay/actions/workflows/ci-release.yml)
-[![GitHub Release](https://img.shields.io/github/v/release/kukuvm/kuku-relay)](https://github.com/kukuvm/kuku-relay/releases/latest)
+[![CI & Release](https://github.com/r0n9/kuku-relay/actions/workflows/ci-release.yml/badge.svg)](https://github.com/r0n9/kuku-relay/actions/workflows/ci-release.yml)
+[![GitHub Release](https://img.shields.io/github/v/release/r0n9/kuku-relay)](https://github.com/r0n9/kuku-relay/releases/latest)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](./LICENSE)
 
 [English](./README.md) | **简体中文**
 
 面向 **KuKu 远程（KuKu Remote）** 与 **KuKu 模拟器（KuKuVM）** 的开源高并发双通道自建中继与节点发现服务端。
 
-所有预编译安装包与容器镜像均由本公开仓库通过 [GitHub Actions](./.github/workflows/ci-release.yml) 从源码透明构建并发布至 [GitHub Releases](https://github.com/kukuvm/kuku-relay/releases/latest)，随包附带 `.sha256` 校验文件，全流程公开可审计。
+[GitHub Releases](https://github.com/r0n9/kuku-relay/releases/latest) 中的预编译安装包与 GHCR 中的多架构容器镜像，均由本公开仓库通过 [GitHub Actions](./.github/workflows/ci-release.yml) 从源码透明构建。二进制安装包随包附带 `.sha256` 校验文件，全流程公开可审计。
 
 <p align="center">
   <img src="./assets/demo-relay-quickstart.gif" alt="KuKu Relay 启动与健康检查实机动态演示" width="820" />
@@ -33,28 +33,28 @@
 
 ## 快速安装与双模式无损切换（GitHub Releases + 官方镜像双源校验）
 
-一键安装脚本优先从 [GitHub Releases](https://github.com/kukuvm/kuku-relay/releases/latest) 拉取预编译二进制（若 GitHub 网络受阻则自动回退至 `https://downloads.kukuvm.com/kuku-relay`），并强制校验 64 位十六进制 `.sha256` 签名通过后安装启动：
+一键安装脚本优先从 [GitHub Releases](https://github.com/r0n9/kuku-relay/releases/latest) 拉取预编译二进制（若 GitHub 网络受阻则自动回退至 `https://downloads.kukuvm.com/kuku-relay`），并强制校验 64 位十六进制 `.sha256` 签名通过后安装启动：
 
 ```bash
 # 模式 A（默认）：纯私有自建模式（监听 17690 端口，自动生成高强度密钥并注册非特权 systemd 服务）
-curl -fsSL https://raw.githubusercontent.com/kukuvm/kuku-relay/main/scripts/install.sh | sudo bash -s -- --port 17690 --systemd
+curl -fsSL https://raw.githubusercontent.com/r0n9/kuku-relay/main/scripts/install.sh | sudo bash -s -- --port 17690 --systemd
 
 # NAT 服务器场景（例如内网监听 21080，公网映射端口 52180）
-curl -fsSL https://raw.githubusercontent.com/kukuvm/kuku-relay/main/scripts/install.sh | sudo bash -s -- --port 21080 --public-port 52180 --systemd
+curl -fsSL https://raw.githubusercontent.com/r0n9/kuku-relay/main/scripts/install.sh | sudo bash -s -- --port 21080 --public-port 52180 --systemd
 
 # 模式 B：一键接入（或原地切换至）社区贡献节点池模式（强制 HTTPS 注册并以 0600 权限原子保存凭证）
-curl -fsSL https://raw.githubusercontent.com/kukuvm/kuku-relay/main/scripts/install.sh | sudo bash -s -- --port 17690 --enroll-token <ENROLL_TOKEN> --systemd
+curl -fsSL https://raw.githubusercontent.com/r0n9/kuku-relay/main/scripts/install.sh | sudo bash -s -- --port 17690 --enroll-token <ENROLL_TOKEN> --systemd
 
 # 从社区贡献模式原地切回纯私有自建模式（自动归档隔离贡献状态文件，零跨模式状态残留）
-curl -fsSL https://raw.githubusercontent.com/kukuvm/kuku-relay/main/scripts/install.sh | sudo bash -s -- --port 17690 --self-hosted --systemd
+curl -fsSL https://raw.githubusercontent.com/r0n9/kuku-relay/main/scripts/install.sh | sudo bash -s -- --port 17690 --self-hosted --systemd
 ```
 
 也可以直接手工下载并校验 GitHub Releases 二进制运行：
 
 ```bash
 # Linux x86_64（同时提供 linux-aarch64、darwin-arm64、windows-x86_64.exe）
-curl -fLO https://github.com/kukuvm/kuku-relay/releases/latest/download/kuku-relay-linux-x86_64
-curl -fLO https://github.com/kukuvm/kuku-relay/releases/latest/download/kuku-relay-linux-x86_64.sha256
+curl -fLO https://github.com/r0n9/kuku-relay/releases/latest/download/kuku-relay-linux-x86_64
+curl -fLO https://github.com/r0n9/kuku-relay/releases/latest/download/kuku-relay-linux-x86_64.sha256
 sha256sum -c kuku-relay-linux-x86_64.sha256
 
 install -m 0755 kuku-relay-linux-x86_64 /usr/local/bin/kuku-relay
@@ -67,18 +67,20 @@ kuku-relay --port 17690
 
 ## 快速启动（Docker / GHCR 公开构建镜像）
 
+公开发布的多架构镜像为 `ghcr.io/r0n9/kuku-relay:latest`，也可使用版本标签，例如 `ghcr.io/r0n9/kuku-relay:v0.1.8.0079`。
+
 ```bash
 # 模式 A：纯私有自建模式（多架构镜像 linux/amd64, linux/arm64）
-curl -fsSL https://raw.githubusercontent.com/kukuvm/kuku-relay/main/scripts/docker-start.sh | bash -s -- --port 17690 --pull
+curl -fsSL https://raw.githubusercontent.com/r0n9/kuku-relay/main/scripts/docker-start.sh | bash -s -- --port 17690 --pull
 
 # NAT 端口映射场景
-curl -fsSL https://raw.githubusercontent.com/kukuvm/kuku-relay/main/scripts/docker-start.sh | bash -s -- --port 21080 --public-port 52180 --pull
+curl -fsSL https://raw.githubusercontent.com/r0n9/kuku-relay/main/scripts/docker-start.sh | bash -s -- --port 21080 --public-port 52180 --pull
 
 # 模式 B：一键接入（或切换至）社区贡献节点池模式（凭证持久化于命名卷 kuku-relay-state）
-curl -fsSL https://raw.githubusercontent.com/kukuvm/kuku-relay/main/scripts/docker-start.sh | bash -s -- --port 17690 --enroll-token <ENROLL_TOKEN> --pull
+curl -fsSL https://raw.githubusercontent.com/r0n9/kuku-relay/main/scripts/docker-start.sh | bash -s -- --port 17690 --enroll-token <ENROLL_TOKEN> --pull
 
 # 从社区贡献模式切回纯私有自建模式（自动清理卷内贡献凭证并切换为独立密钥鉴权）
-curl -fsSL https://raw.githubusercontent.com/kukuvm/kuku-relay/main/scripts/docker-start.sh | bash -s -- --port 17690 --self-hosted --pull
+curl -fsSL https://raw.githubusercontent.com/r0n9/kuku-relay/main/scripts/docker-start.sh | bash -s -- --port 17690 --self-hosted --pull
 ```
 
 ---
@@ -89,10 +91,10 @@ curl -fsSL https://raw.githubusercontent.com/kukuvm/kuku-relay/main/scripts/dock
 
 ```bash
 # 仅检查当前已装版本与 GitHub Releases 最新版本（不修改任何文件）
-curl -fsSL https://raw.githubusercontent.com/kukuvm/kuku-relay/main/scripts/upgrade.sh | bash -s -- --check
+curl -fsSL https://raw.githubusercontent.com/r0n9/kuku-relay/main/scripts/upgrade.sh | bash -s -- --check
 
 # 从 GitHub Releases 下载校验 SHA-256 后升级二进制，并平滑重启 systemd 服务
-curl -fsSL https://raw.githubusercontent.com/kukuvm/kuku-relay/main/scripts/upgrade.sh | sudo bash
+curl -fsSL https://raw.githubusercontent.com/r0n9/kuku-relay/main/scripts/upgrade.sh | sudo bash
 ```
 
 Docker 部署手动升级：
@@ -127,7 +129,7 @@ RELAY_PORT=17690 KUKU_RELAY_KEY=你的密钥 bash scripts/docker-start.sh --upgr
 ## 从源码编译与测试
 
 ```bash
-git clone https://github.com/kukuvm/kuku-relay.git
+git clone https://github.com/r0n9/kuku-relay.git
 cd kuku-relay
 cargo build --release --locked
 cargo test --locked

@@ -1,14 +1,14 @@
 # KuKu Relay (`kuku-relay`)
 
-[![CI & Release](https://github.com/kukuvm/kuku-relay/actions/workflows/ci-release.yml/badge.svg)](https://github.com/kukuvm/kuku-relay/actions/workflows/ci-release.yml)
-[![GitHub Release](https://img.shields.io/github/v/release/kukuvm/kuku-relay)](https://github.com/kukuvm/kuku-relay/releases/latest)
+[![CI & Release](https://github.com/r0n9/kuku-relay/actions/workflows/ci-release.yml/badge.svg)](https://github.com/r0n9/kuku-relay/actions/workflows/ci-release.yml)
+[![GitHub Release](https://img.shields.io/github/v/release/r0n9/kuku-relay)](https://github.com/r0n9/kuku-relay/releases/latest)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](./LICENSE)
 
 **English** | [简体中文](./README.zh-CN.md)
 
 Open-source, high-concurrency dual-channel relay and peer discovery server for **KuKu Remote** and **KuKuVM**.
 
-All release binaries and container images in [GitHub Releases](https://github.com/kukuvm/kuku-relay/releases/latest) are built directly from this public repository via [GitHub Actions](./.github/workflows/ci-release.yml) with published `.sha256` checksums.
+Release binaries on [GitHub Releases](https://github.com/r0n9/kuku-relay/releases/latest) and multi-architecture container images on GHCR are built directly from this public repository via [GitHub Actions](./.github/workflows/ci-release.yml). Release binaries include published `.sha256` checksums.
 
 <p align="center">
   <img src="./assets/demo-relay-quickstart.gif" alt="KuKu Relay Quick Start & Health Check Demo" width="820" />
@@ -33,28 +33,28 @@ All release binaries and container images in [GitHub Releases](https://github.co
 
 ## Quick Start (GitHub Releases One-Click Script)
 
-The installer downloads the prebuilt binary from [GitHub Releases](https://github.com/kukuvm/kuku-relay/releases/latest) (automatically falling back to `https://downloads.kukuvm.com/kuku-relay` when GitHub is unreachable) and strictly verifies its 64-hex `.sha256` checksum before starting:
+The installer downloads the prebuilt binary from [GitHub Releases](https://github.com/r0n9/kuku-relay/releases/latest) (automatically falling back to `https://downloads.kukuvm.com/kuku-relay` when GitHub is unreachable) and strictly verifies its 64-hex `.sha256` checksum before starting:
 
 ```bash
 # Mode A (Default): Private Self-Hosted Mode on port 17690
-curl -fsSL https://raw.githubusercontent.com/kukuvm/kuku-relay/main/scripts/install.sh | sudo bash -s -- --port 17690 --systemd
+curl -fsSL https://raw.githubusercontent.com/r0n9/kuku-relay/main/scripts/install.sh | sudo bash -s -- --port 17690 --systemd
 
 # NAT VPS mapping (internal port 21080 mapped from external port 52180)
-curl -fsSL https://raw.githubusercontent.com/kukuvm/kuku-relay/main/scripts/install.sh | sudo bash -s -- --port 21080 --public-port 52180 --systemd
+curl -fsSL https://raw.githubusercontent.com/r0n9/kuku-relay/main/scripts/install.sh | sudo bash -s -- --port 21080 --public-port 52180 --systemd
 
 # Mode B: Join (or switch into) Community Contributed Pool Mode via single-use token
-curl -fsSL https://raw.githubusercontent.com/kukuvm/kuku-relay/main/scripts/install.sh | sudo bash -s -- --port 17690 --enroll-token <ENROLL_TOKEN> --systemd
+curl -fsSL https://raw.githubusercontent.com/r0n9/kuku-relay/main/scripts/install.sh | sudo bash -s -- --port 17690 --enroll-token <ENROLL_TOKEN> --systemd
 
 # Switch back in-place from Contributed Mode -> Private Self-Hosted Mode (archives contributed state cleanly)
-curl -fsSL https://raw.githubusercontent.com/kukuvm/kuku-relay/main/scripts/install.sh | sudo bash -s -- --port 17690 --self-hosted --systemd
+curl -fsSL https://raw.githubusercontent.com/r0n9/kuku-relay/main/scripts/install.sh | sudo bash -s -- --port 17690 --self-hosted --systemd
 ```
 
 Or download and verify the GitHub Release binary directly:
 
 ```bash
 # Linux x86_64 (also available: linux-aarch64, darwin-arm64, windows-x86_64.exe)
-curl -fLO https://github.com/kukuvm/kuku-relay/releases/latest/download/kuku-relay-linux-x86_64
-curl -fLO https://github.com/kukuvm/kuku-relay/releases/latest/download/kuku-relay-linux-x86_64.sha256
+curl -fLO https://github.com/r0n9/kuku-relay/releases/latest/download/kuku-relay-linux-x86_64
+curl -fLO https://github.com/r0n9/kuku-relay/releases/latest/download/kuku-relay-linux-x86_64.sha256
 sha256sum -c kuku-relay-linux-x86_64.sha256
 
 install -m 0755 kuku-relay-linux-x86_64 /usr/local/bin/kuku-relay
@@ -67,18 +67,20 @@ Copy the printed **`Server URL`** (`ws://<host>:<port>`) and **`Access Key`** in
 
 ## Quick Start (Docker / GHCR)
 
+The published multi-architecture image is `ghcr.io/r0n9/kuku-relay:latest`; release tags such as `ghcr.io/r0n9/kuku-relay:v0.1.8.0079` are also available.
+
 ```bash
 # Mode A: Private Self-Hosted Mode (multi-arch linux/amd64 & linux/arm64)
-curl -fsSL https://raw.githubusercontent.com/kukuvm/kuku-relay/main/scripts/docker-start.sh | bash -s -- --port 17690 --pull
+curl -fsSL https://raw.githubusercontent.com/r0n9/kuku-relay/main/scripts/docker-start.sh | bash -s -- --port 17690 --pull
 
 # NAT port mapping
-curl -fsSL https://raw.githubusercontent.com/kukuvm/kuku-relay/main/scripts/docker-start.sh | bash -s -- --port 21080 --public-port 52180 --pull
+curl -fsSL https://raw.githubusercontent.com/r0n9/kuku-relay/main/scripts/docker-start.sh | bash -s -- --port 21080 --public-port 52180 --pull
 
 # Mode B: Join (or switch into) Community Contributed Pool Mode (persists credentials in volume kuku-relay-state)
-curl -fsSL https://raw.githubusercontent.com/kukuvm/kuku-relay/main/scripts/docker-start.sh | bash -s -- --port 17690 --enroll-token <ENROLL_TOKEN> --pull
+curl -fsSL https://raw.githubusercontent.com/r0n9/kuku-relay/main/scripts/docker-start.sh | bash -s -- --port 17690 --enroll-token <ENROLL_TOKEN> --pull
 
 # Switch container back to Private Self-Hosted Mode (wipes contributed state in volume)
-curl -fsSL https://raw.githubusercontent.com/kukuvm/kuku-relay/main/scripts/docker-start.sh | bash -s -- --port 17690 --self-hosted --pull
+curl -fsSL https://raw.githubusercontent.com/r0n9/kuku-relay/main/scripts/docker-start.sh | bash -s -- --port 17690 --self-hosted --pull
 ```
 
 ---
@@ -89,10 +91,10 @@ curl -fsSL https://raw.githubusercontent.com/kukuvm/kuku-relay/main/scripts/dock
 
 ```bash
 # Check installed version vs latest GitHub Release (no changes made)
-curl -fsSL https://raw.githubusercontent.com/kukuvm/kuku-relay/main/scripts/upgrade.sh | bash -s -- --check
+curl -fsSL https://raw.githubusercontent.com/r0n9/kuku-relay/main/scripts/upgrade.sh | bash -s -- --check
 
 # Verify SHA-256 checksum, upgrade from GitHub Releases, and restart systemd service if active
-curl -fsSL https://raw.githubusercontent.com/kukuvm/kuku-relay/main/scripts/upgrade.sh | sudo bash
+curl -fsSL https://raw.githubusercontent.com/r0n9/kuku-relay/main/scripts/upgrade.sh | sudo bash
 ```
 
 For Docker deployments:
@@ -127,7 +129,7 @@ RELAY_PORT=17690 KUKU_RELAY_KEY=your-saved-key bash scripts/docker-start.sh --up
 ## Build from Source
 
 ```bash
-git clone https://github.com/kukuvm/kuku-relay.git
+git clone https://github.com/r0n9/kuku-relay.git
 cd kuku-relay
 cargo build --release --locked
 cargo test --locked
