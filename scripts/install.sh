@@ -6,7 +6,7 @@ set -euo pipefail
 # Open-Source Community Contributed Mode (--enroll-token), with mandatory
 # SHA-256 verification and GitHub Releases -> official mirror fallback.
 
-REPO_SLUG="${KUKU_RELAY_REPO:-kukuvm/kuku-relay}"
+REPO_SLUG="${KUKU_RELAY_REPO:-r0n9/kuku-relay}"
 MIRROR_BASE="${KUKU_RELAY_MIRROR:-https://downloads.kukuvm.com/kuku-relay}"
 MIRROR_BASE="${MIRROR_BASE%/}"
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]:-$0}")" 2>/dev/null && pwd || pwd)"

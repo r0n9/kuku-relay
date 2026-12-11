@@ -2,7 +2,7 @@
 set -euo pipefail
 
 IMAGE_NAME="${KUKU_RELAY_IMAGE:-kuku-relay:latest}"
-GHCR_IMAGE="ghcr.io/kukuvm/kuku-relay:latest"
+GHCR_IMAGE="ghcr.io/r0n9/kuku-relay:latest"
 CONTAINER_NAME="${KUKU_RELAY_CONTAINER:-kuku-relay}"
 STATE_VOLUME="${KUKU_RELAY_VOLUME:-kuku-relay-state}"
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]:-$0}")" 2>/dev/null && pwd || pwd)"
@@ -41,7 +41,7 @@ Options:
   --key, -k <ACCESS_KEY>     Shared Access Key >= 8 chars for Self-Hosted Mode (default: auto-generated)
   --enroll-token <TOKEN>     Single-use enrollment token for Community Contributed Mode (-v kuku-relay-state:/data)
   --cloud-url <URL>          Control plane URL for --enroll-token (default: https://control-remote.kukuvm.com)
-  --pull, --upgrade          Manually pull latest image from ghcr.io/kukuvm/kuku-relay:latest
+  --pull, --upgrade          Manually pull latest image from ghcr.io/r0n9/kuku-relay:latest
   --local                    Prefer local LAN IP instead of querying public IP
   --help, -h                 Show help
 EOF

@@ -155,7 +155,8 @@ jobs:
       - uses: docker/metadata-action@v5
         id: meta
         with:
-          images: ghcr.io/kukuvm/kuku-relay
+          # Publish to the GHCR namespace belonging to the repository that ran this workflow.
+          images: ghcr.io/${{ github.repository }}
           tags: |
             type=ref,event=tag
             type=raw,value=latest

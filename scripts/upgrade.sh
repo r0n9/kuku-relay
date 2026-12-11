@@ -7,7 +7,7 @@ set -euo pipefail
 # when GitHub API / Releases returns 404 or is unreachable, enforces 64-hex SHA-256
 # verification, and preserves both Self-Hosted and Contributed configurations on restart.
 
-REPO_SLUG="${KUKU_RELAY_REPO:-kukuvm/kuku-relay}"
+REPO_SLUG="${KUKU_RELAY_REPO:-r0n9/kuku-relay}"
 MIRROR_BASE="${KUKU_RELAY_MIRROR:-https://downloads.kukuvm.com/kuku-relay}"
 MIRROR_BASE="${MIRROR_BASE%/}"
 TARGET_VERSION="latest"
