@@ -67,7 +67,7 @@ kuku-relay --port 17690
 
 ## 快速启动（Docker / GHCR 公开构建镜像）
 
-公开发布的多架构镜像为 `ghcr.io/r0n9/kuku-relay:latest`，也可使用版本标签，例如 `ghcr.io/r0n9/kuku-relay:v0.1.8.0079`。
+公开发布的多架构镜像为 `ghcr.io/r0n9/kuku-relay:latest`，也可使用版本标签，例如 `ghcr.io/r0n9/kuku-relay:v0.1.8.0080`。
 
 ```bash
 # 模式 A：纯私有自建模式（多架构镜像 linux/amd64, linux/arm64）

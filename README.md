@@ -67,7 +67,7 @@ Copy the printed **`Server URL`** (`ws://<host>:<port>`) and **`Access Key`** in
 
 ## Quick Start (Docker / GHCR)
 
-The published multi-architecture image is `ghcr.io/r0n9/kuku-relay:latest`; release tags such as `ghcr.io/r0n9/kuku-relay:v0.1.8.0079` are also available.
+The published multi-architecture image is `ghcr.io/r0n9/kuku-relay:latest`; release tags such as `ghcr.io/r0n9/kuku-relay:v0.1.8.0080` are also available.
 
 ```bash
 # Mode A: Private Self-Hosted Mode (multi-arch linux/amd64 & linux/arm64)
